@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="site.css">
 <link rel="canonical" href="https://bibiam.group/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0E211C">
@@ -23,18 +24,6 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"BIBIAM","url":"https://bibiam.group/","description":"A self-operating ecosystem where businesses endure — built so no company depends on any one person.","slogan":"Systems over heroics."}
 </script>
-<style>
-/* --- language toggle button (uses brand tokens) --- */
-.lang-toggle{display:inline-flex;align-items:center;gap:2px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;
-  border:1px solid var(--line-l-2);border-radius:var(--radius);overflow:hidden;margin-left:18px}
-.lang-toggle button{font:inherit;letter-spacing:inherit;background:transparent;color:var(--on-paper-mute);border:0;
-  padding:7px 11px;cursor:pointer;transition:background var(--t),color var(--t)}
-.lang-toggle button.on{background:var(--brass);color:#F4FAF7}
-.lang-toggle button:not(.on):hover{color:var(--on-paper)}
-.mobile .lang-toggle{margin:14px 0 0}
-.mobile .lang-toggle button{color:var(--on-ink-mute)}
-.mobile .lang-toggle button:not(.on):hover{color:var(--on-ink)}
-</style>
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-vi="Bỏ qua tới nội dung">Skip to content</a>
@@ -187,44 +176,14 @@
 <footer class="foot"><div class="wrap">
   <div class="foot-top">
     <div class="foot-brand"><div class="mark">BIBIAM</div><p>Business Intelligence &middot; Business Innovation &middot; Accelerated Mastery</p></div>
-    <div class="fcol"><h5 data-en="The Ecosystem" data-vi="Hệ sinh thái">The Ecosystem</h5><a href="about.html" data-en="About BIBIAM" data-vi="Về BIBIAM">About BIBIAM</a><a href="philosophy.html" data-en="Philosophy" data-vi="Triết lý">Philosophy</a><a href="governance.html" data-en="Governance" data-vi="Quản trị">Governance</a><a href="leadership.html" data-en="Leadership" data-vi="Lãnh đạo">Leadership</a></div>
+    <div class="fcol"><h5 data-en="The Ecosystem" data-vi="Hệ sinh thái">The Ecosystem</h5><a href="about.html" data-en="About BIBIAM" data-vi="Về BIBIAM">About BIBIAM</a><a href="capabilities.html" data-en="Capabilities" data-vi="Năng lực">Capabilities</a><a href="industries.html" data-en="Industries" data-vi="Ngành">Industries</a></div>
     <div class="fcol"><h5 data-en="Capabilities" data-vi="Năng lực">Capabilities</h5><a href="capabilities.html" data-en="Business Intelligence" data-vi="Trí tuệ Kinh doanh">Business Intelligence</a><a href="capabilities.html" data-en="Business Innovation" data-vi="Đổi mới Kinh doanh">Business Innovation</a><a href="capabilities.html" data-en="Accelerated Mastery" data-vi="Tinh thông Tăng tốc">Accelerated Mastery</a><a href="industries.html" data-en="Industries" data-vi="Ngành">Industries</a></div>
     <div class="fcol"><h5 data-en="Engage" data-vi="Tham gia">Engage</h5><a href="insights.html" data-en="Insights" data-vi="Góc nhìn">Insights</a><a href="contact.html" data-en="Partners" data-vi="Đối tác">Partners</a><a href="contact.html" data-en="Contact" data-vi="Liên hệ">Contact</a></div>
   </div>
   <div class="foot-bot"><div>&copy; <span id="yr"></span> BIBIAM. <span data-en="A self-operating ecosystem." data-vi="Một hệ sinh thái tự vận hành.">A self-operating ecosystem.</span></div><div class="l"><a href="privacy.html" data-en="Privacy" data-vi="Bảo mật">Privacy</a><a href="terms.html" data-en="Terms" data-vi="Điều khoản">Terms</a></div></div>
 </div></footer>
 
-<script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-const nav=document.getElementById('nav');const onScroll=()=>nav.classList.toggle('solid',window.scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
-const burger=document.getElementById('burger'),mobile=document.getElementById('mobile');const toggle=()=>{const o=mobile.classList.toggle('open');burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';};burger.addEventListener('click',toggle);mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.classList.contains('open'))toggle();}));
-
-/* ---------- BILINGUAL (EN / VI) ---------- */
-(function(){
-  var KEY='bibiam-lang';
-  function apply(lang){
-    document.documentElement.lang = (lang==='vi'?'vi':'en');
-    document.querySelectorAll('[data-en]').forEach(function(el){
-      var t = el.getAttribute('data-'+lang);
-      if(t!==null) el.textContent = t;
-    });
-    document.querySelectorAll('.lang-toggle button').forEach(function(b){
-      b.classList.toggle('on', b.getAttribute('data-lang')===lang);
-    });
-    try{localStorage.setItem(KEY,lang);}catch(e){}
-  }
-  var saved='en'; try{saved=localStorage.getItem(KEY)||'en';}catch(e){}
-  document.querySelectorAll('.lang-toggle button').forEach(function(b){
-    b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});
-  });
-  apply(saved);
-})();
-
-/* REVEAL — eager + failsafe so content never stays hidden */
-const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0,rootMargin:'0px 0px -30px 0px'});document.querySelectorAll('.up,.spine,.lattice').forEach(el=>io.observe(el));
-var __rv=function(){document.querySelectorAll('.up:not(.in),.reveal:not(.in)').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight*1.05)e.classList.add('in');});};requestAnimationFrame(__rv);addEventListener('scroll',__rv,{passive:true});setTimeout(function(){document.querySelectorAll('.up,.reveal,.lattice').forEach(function(e){e.classList.add('in');});},1400);
-</script>
 <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
-<script>(function(){var t=document.getElementById("toTop");if(!t)return;var f=function(){t.classList.toggle("show",scrollY>600);};f();addEventListener("scroll",f,{passive:true});t.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"});});})();</script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+/* BIBIAM — shared UI additions (language toggle). Links AFTER components.css. */
+.lang-toggle{display:inline-flex;align-items:center;gap:2px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;
+  border:1px solid var(--line-l-2);border-radius:var(--radius);overflow:hidden;margin-left:18px}
+.lang-toggle button{font:inherit;letter-spacing:inherit;background:transparent;color:var(--on-paper-mute);border:0;
+  padding:7px 11px;cursor:pointer;transition:background var(--t),color var(--t)}
+.lang-toggle button.on{background:var(--brass);color:#F4FAF7}
+.lang-toggle button:not(.on):hover{color:var(--on-paper)}
+.mobile .lang-toggle{margin:14px 0 0}
+.mobile .lang-toggle button{color:var(--on-ink-mute)}
+.mobile .lang-toggle button:not(.on):hover{color:var(--on-ink)}
