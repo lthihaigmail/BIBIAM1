@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /styleguide.html
+Disallow: /404.html
+Sitemap: https://bibiam.group/sitemap.xml

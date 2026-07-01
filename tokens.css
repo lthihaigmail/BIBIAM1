@@ -1,0 +1,87 @@
+/* ============================================================================
+   BIBIAM — DESIGN TOKENS  ·  v1.0
+   The single source of truth for the brand. Every page links this file first,
+   then components.css. Never hard-code a color, size or easing in a page —
+   reference a token. If a value isn't here, add it here, not in the page.
+
+   Fonts: load via the <link> in each page's <head> (recommended), e.g.
+   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+   ============================================================================ */
+
+:root{
+
+  /* ---------- COLOR · DEEP (deep teal-green bands) ---------------------- */
+  --ink:        #0E211C;   /* deep teal-green — used only for accent bands  */
+  --ink-800:    #12281F;   /* elevated deep band                            */
+  --ink-700:    #173026;   /* card / hover on deep                          */
+  --ink-600:    #1F3D31;   /* highest elevation on deep                     */
+
+  /* ---------- COLOR · PAPER (light surfaces — PRIMARY) ------------------ */
+  --paper:      #ECF1ED;   /* primary light background (soft sage)          */
+  --paper-2:    #F5F8F5;   /* secondary light background                    */
+  --paper-card: #FFFFFF;   /* cards / panels on light                       */
+
+  /* ---------- COLOR · ACCENT (single teal-green) ----------------------- */
+  --brass:      #15806A;   /* deep teal — accent on light: rules, marks, CTA*/
+  --brass-2:    #46B89B;   /* bright teal — hovers, accent text on deep band*/
+
+  /* ---------- COLOR · TEXT ---------------------------------------------- */
+  --on-ink:       #E9F1EC; /* primary text on deep band                     */
+  --on-ink-mute:  #93A59C; /* secondary text on deep band                   */
+  --on-paper:     #122420; /* primary text on light (deep teal-ink)         */
+  --on-paper-mute:#4F5E58; /* secondary text on light                       */
+
+  /* ---------- COLOR · HAIRLINES ----------------------------------------- */
+  --line-d:    rgba(233,241,236,.14); /* divider on deep band               */
+  --line-d-2:  rgba(233,241,236,.26); /* stronger divider / border on deep  */
+  --line-l:    rgba(18,36,32,.13);    /* divider on light                   */
+  --line-l-2:  rgba(18,36,32,.24);    /* stronger divider / border on light */
+
+  /* ---------- TYPEFACES -------------------------------------------------- */
+  --f-disp:'Newsreader',Georgia,serif;             /* display / editorial   */
+  --f-ui:'Archivo','Segoe UI',system-ui,sans-serif;/* body / UI             */
+  --f-mono:'IBM Plex Mono',ui-monospace,monospace; /* eyebrows / data / code*/
+
+  /* ---------- TYPE SCALE (fluid) ---------------------------------------- */
+  --fs-display:  clamp(52px,10.5vw,150px); /* homepage hero only            */
+  --fs-page:     clamp(40px,7vw,92px);     /* subpage hero (h1)             */
+  --fs-h-l:      clamp(30px,4.4vw,58px);   /* section heading               */
+  --fs-h-m:      clamp(24px,3vw,38px);     /* sub-section heading           */
+  --fs-quote:    clamp(28px,4.4vw,58px);   /* manifesto / pull-quote        */
+  --fs-lead:     clamp(22px,2.4vw,30px);   /* lead paragraph                */
+  --fs-body-lg:  clamp(17px,1.5vw,21px);   /* intro / large body            */
+  --fs-body:     16px;                     /* base body                     */
+  --fs-small:    14px;                     /* captions, card body           */
+  --fs-eyebrow:  12px;                     /* mono eyebrow / labels         */
+
+  /* type rhythm */
+  --lh-tight: 1.04;   --lh-display: 1.12;   --lh-body: 1.6;
+  --ls-tight: -.025em; --ls-mono: .18em;
+
+  /* ---------- LAYOUT ----------------------------------------------------- */
+  --maxw:   1280px;                  /* content max width                   */
+  --gut:    clamp(20px,5vw,72px);    /* page gutter (left/right)            */
+  --nav-h:  62px;                    /* fixed nav height (sticky offsets)   */
+  --space-section: clamp(76px,9vw,140px); /* vertical section padding       */
+  --radius: 5px;                     /* soft corners on controls (buttons/chips)*/
+
+  /* ---------- MOTION ----------------------------------------------------- */
+  --t:    .6s cubic-bezier(.16,.84,.34,1);  /* standard ease                */
+  --t-in: .8s cubic-bezier(.16,.84,.34,1);  /* reveal / enter               */
+  --ease: cubic-bezier(.16,.84,.34,1);
+
+  /* ---------- ELEVATION (used rarely; flat brand) ----------------------- */
+  --z-nav: 60; --z-subnav: 50; --z-overlay: 55;
+}
+
+/* ----------------------------------------------------------------------------
+   USAGE NOTES
+   • Two-tone rhythm: alternate ink (default <body>) and .paper / .paper-2
+     sections. Never two identical tones adjacent.
+   • Brass is the ONLY accent. Spend it on eyebrows, the brand dot, hover
+     states, one or two accent words — never as fills across large areas.
+   • Corners are square (--radius:0). Keep it; it carries the "engineered
+     system" personality.
+   • All dividers are 1px hairlines from the --line-* tokens, never solid bars.
+   • Respect prefers-reduced-motion (handled in components.css).
+---------------------------------------------------------------------------- */
